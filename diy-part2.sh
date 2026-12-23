@@ -237,3 +237,9 @@ if [ -f "$OSREL_TPL" ]; then
 fi
 
 echo "🎉 diy-part2.sh 完成 (hostname=${HOSTNAME_MODEL:-?})"
+
+# PT1500-H01 custom: tailscale 本体与 luci-app-tailscale 文件冲突，删本体包的 config/init 安装行
+if [ -f feeds/packages/net/tailscale/Makefile ]; then
+  sed -i '/tailscale\.init/d; /tailscale\.conf/d' feeds/packages/net/tailscale/Makefile
+  echo "已移除 tailscale 本体包的 config/init 安装行"
+fi
