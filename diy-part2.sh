@@ -243,3 +243,20 @@ if [ -f feeds/packages/net/tailscale/Makefile ]; then
   sed -i '/tailscale\.init/d; /tailscale\.conf/d' feeds/packages/net/tailscale/Makefile
   echo "已移除 tailscale 本体包的 config/init 安装行"
 fi
+
+
+# ---- PT1500-H01: 默认 LAN 地址 192.168.100.1 ----
+sed -i 's/192\.168\.1\.1/192.168.100.1/g' package/base-files/files/bin/config_generate 2>/dev/null || true
+mkdir -p files/etc/uci-defaults
+cat > files/etc/uci-defaults/95-lan-ip-100 <<'EOF'
+#!/bin/sh
+[ "$(uci -q get network.lan.ipaddr)" = "192.168.1.1" ] && uci set network.lan.ipaddr='192.168.100.1'
+for s in $(uci show firewall 2>/dev/null | grep "=redirect" | cut -d= -f1); do
+  [ "$(uci -q get $s.dest_ip)" = "192.168.1.1" ] && uci set $s.dest_ip='192.168.100.1'
+done
+uci commit network
+uci commit firewall
+exit 0
+EOF
+chmod +x files/etc/uci-defaults/95-lan-ip-100
+echo "✅ 默认 LAN 地址 -> 192.168.100.1"
