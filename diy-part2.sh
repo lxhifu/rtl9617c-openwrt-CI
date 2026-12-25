@@ -250,7 +250,7 @@ sed -i 's/192\.168\.1\.1/192.168.100.1/g' package/base-files/files/bin/config_ge
 mkdir -p files/etc/uci-defaults
 cat > files/etc/uci-defaults/95-lan-ip-100 <<'EOF'
 #!/bin/sh
-[ "$(uci -q get network.lan.ipaddr)" = "192.168.1.1" ] && uci set network.lan.ipaddr='192.168.100.1'
+case "$(uci -q get network.lan.ipaddr)" in 192.168.1.1|192.168.1.1/*) uci set network.lan.ipaddr='192.168.100.1/24';; esac
 for s in $(uci show firewall 2>/dev/null | grep "=redirect" | cut -d= -f1); do
   [ "$(uci -q get $s.dest_ip)" = "192.168.1.1" ] && uci set $s.dest_ip='192.168.100.1'
 done
