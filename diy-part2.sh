@@ -260,3 +260,11 @@ exit 0
 EOF
 chmod +x files/etc/uci-defaults/95-lan-ip-100
 echo "✅ 默认 LAN 地址 -> 192.168.100.1"
+
+# ---- PT1500-H01: LuCI 显示型号名 Ocean-OS（用户 2026-12-28 定）----
+for dts in target/linux/taurus/dts/rtl9617c-pt1500-h01-2p5g.dts target/linux/rtl9617c/dts/rtl9617c-pt1500-h01-2p5g.dts; do
+  if [ -f "$dts" ]; then
+    sed -i 's/model = "Youhua PT1500-H01 2.5G";/model = "Ocean-OS";/' "$dts"
+    echo "✅ 显示型号名 -> Ocean-OS ($dts)"
+  fi
+done
