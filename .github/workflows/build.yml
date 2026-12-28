@@ -178,26 +178,8 @@ jobs:
           esac
 
           # 勾选框 -> 机型 key 列表。定时触发时 inputs 均为空，[ -z ] 视为全选（保持原调度行为）。
-          if [ -z "$ALL_DEVICES" ] || [ "$ALL_DEVICES" = "true" ]; then
-            SELECTED="all"
-          else
-            KEYS=""
-            [ "$D_TYFZA1" = "true" ]          && KEYS="$KEYS tyfza1"
-            [ "$D_TYFCA1_2P5G" = "true" ]     && KEYS="$KEYS tyfca1-2p5g"
-            [ "$D_PT1500_H10" = "true" ]      && KEYS="$KEYS pt1500-h10"
-            [ "$D_PT1500_H01" = "true" ]      && KEYS="$KEYS pt1500-h01"
-            [ "$D_PT1570_H10_CU" = "true" ]   && KEYS="$KEYS pt1570-h10-cu"
-            [ "$D_PT1570_H10_CT" = "true" ]   && KEYS="$KEYS pt1570-h10-ct"
-            [ "$D_PT1570_R10" = "true" ]      && KEYS="$KEYS pt1570-r10"
-            [ "$D_TYFZA1_4GE" = "true" ]      && KEYS="$KEYS tyfza1-4ge"
-            [ "$D_TYFZA1_2P5G_ASIC" = "true" ]&& KEYS="$KEYS tyfza1-2p5g-asic"
-            [ "$D_TYFZA1_4GE_ASIC" = "true" ] && KEYS="$KEYS tyfza1-4ge-asic"
-            SELECTED="${KEYS# }"
-            if [ -z "$SELECTED" ]; then
-              SELECTED="all"
-              echo "::notice::未勾选任何机型，按全部机型编译"
-            fi
-          fi
+          # 只编译 PT1500-H01（用户 2026-12-28 定）
+                    SELECTED="pt1500-h01"
           echo "selected devices: $SELECTED"
 
           MATRIX=$(echo "$ALL" | jq -c --arg s "$SRC" --arg d "$SELECTED" \
